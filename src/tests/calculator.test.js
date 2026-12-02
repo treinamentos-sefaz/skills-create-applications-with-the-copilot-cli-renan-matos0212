@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { add, subtract, multiply, divide, run } = require('../calculator');
+const { add, subtract, multiply, divide, modulo, power, squareRoot, run } = require('../calculator');
 
 test('addition', () => {
   assert.strictEqual(add(2, 3), 5);
@@ -39,4 +39,39 @@ test('run rejects invalid input', () => {
   assert.throws(() => run(['add', 'x', '3']), /Invalid numbers/);
   assert.throws(() => run(['add', '2']), /Invalid numbers/);
   assert.throws(() => run(['toString', '1', '2']), /Invalid operation/);
+});
+
+test('modulo', () => {
+  assert.strictEqual(modulo(5, 2), 1);
+  assert.strictEqual(modulo(10, 5), 0);
+  assert.strictEqual(modulo(-5, 3), -2);
+});
+
+test('modulo by zero throws', () => {
+  assert.throws(() => modulo(5, 0), /Modulo by zero/);
+});
+
+test('power', () => {
+  assert.strictEqual(power(2, 3), 8);
+  assert.strictEqual(power(5, 0), 1);
+  assert.strictEqual(power(2, -1), 0.5);
+});
+
+test('square root', () => {
+  assert.strictEqual(squareRoot(16), 4);
+  assert.strictEqual(squareRoot(0), 0);
+  assert.strictEqual(squareRoot(2.25), 1.5);
+});
+
+test('square root of negative number throws', () => {
+  assert.throws(() => squareRoot(-1), /negative/);
+});
+
+test('run supports extended operations', () => {
+  assert.strictEqual(run(['modulo', '5', '2']), 1);
+  assert.strictEqual(run(['power', '2', '3']), 8);
+  assert.strictEqual(run(['squareRoot', '16']), 4);
+  assert.throws(() => run(['power', '2']), /Invalid numbers/);
+  assert.throws(() => run(['squareRoot']), /Invalid numbers/);
+  assert.throws(() => run(['squareRoot', '-4']), /negative/);
 });
