@@ -75,3 +75,8 @@ test('run supports extended operations', () => {
   assert.throws(() => run(['squareRoot']), /Invalid numbers/);
   assert.throws(() => run(['squareRoot', '-4']), /negative/);
 });
+
+test('run rejects blank operands', () => {
+  assert.throws(() => run(['add', '', '3']), /Invalid numbers/);
+  assert.throws(() => run(['squareRoot', '   ']), /Invalid numbers/);
+});

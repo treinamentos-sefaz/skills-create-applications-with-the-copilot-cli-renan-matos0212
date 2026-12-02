@@ -66,8 +66,9 @@ function run(argv) {
   if (!fn) {
     throw new Error(`Invalid operation "${op}". Use: ${Object.keys(operations).join(', ')}`);
   }
-  const args = rawArgs.slice(0, fn.length).map(Number);
-  if (rawArgs.length < fn.length || args.some(Number.isNaN)) {
+  const used = rawArgs.slice(0, fn.length);
+  const args = used.map(Number);
+  if (used.length < fn.length || used.some((s) => s.trim() === '') || args.some(Number.isNaN)) {
     throw new Error('Invalid numbers. Usage: node src/calculator.js <operation> <a> [b]');
   }
   return fn(...args);
